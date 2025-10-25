@@ -1,0 +1,137 @@
+На 1 балл
+1.
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+
+        int[] nums = [3, 15, 1, 14];
+        int result = FindMin(nums);
+        Console.WriteLine($"Минимальное значение: {result}");
+        
+    }
+    
+    public static int FindMin(int[] nums)
+    {       
+        int min = nums[0];
+        for (int i = 1; i < nums.Length; i++)
+        {
+            if (nums[i] < min)
+                min = nums[i];
+        }
+        return min;
+    }
+}
+
+
+2. 
+using System;
+
+class Program
+{
+    static int CountLowercase(string str)
+    {
+        int count = 0;
+        foreach (char c in str)
+        {
+            if (Char.IsLower(c))
+                count++;
+        }
+        return count;
+    }
+
+    static void Main()
+    {
+        
+        string test1 = "BananaRama";
+        int result1 = CountLowercase(test1);
+        Console.WriteLine($"Строка: \"{test1}\"");
+        Console.WriteLine($"Количество строчных символов: {result1}");
+        
+    }
+}
+
+3.
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Введите строку:");
+        string s = Console.ReadLine();
+        char result = s[^3]; 
+        Console.WriteLine($"Символ на третьей позиции с конца: '{result}'");
+              
+    }
+}
+
+
+На 2 балла
+4.
+using System;
+
+public class MainClass
+{
+    public static bool IsPalindrome(int x)
+    {
+        string str = x.ToString();
+        char[] arr = str.ToCharArray();
+        Array.Reverse(arr);
+        return str == new string(arr);
+    }
+    
+    public static void Main()
+    {
+        Console.WriteLine($"12 -> {IsPalindrome(12)}");      
+        Console.WriteLine($"3 -> {IsPalindrome(3)}");        
+        Console.WriteLine($"121 -> {IsPalindrome(121)}"); 
+    }
+}
+
+
+
+5. 
+
+using System;
+
+public class MainClass
+{
+    public static int[] RunningSum(int[] nums)
+    {
+        int[] result = new int[nums.Length];
+        int sum = 0;
+        
+        for (int i = 0; i < nums.Length; i++)
+        {
+            result[i] = sum; 
+            sum += nums[i];  
+        }
+        
+        return result;
+    }
+
+    public static void Main()
+    {
+        int[] nums = {0, 3, 14, 8, 2, 94};
+        
+        int[] result = RunningSum(nums);
+        Console.Write("[");
+        for (int i = 0; i < result.Length; i++)
+        {
+            Console.Write(result[i]);
+            if (i < result.Length - 1)
+                Console.Write(", ");
+        }
+        Console.WriteLine("]");
+    }
+}
+
+
+
+
+
+
+
